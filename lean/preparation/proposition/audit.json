@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality is allowed in the length bound. Equality at the weight minus three cutoff belongs to the adjacent parameter range.",
+      "clause": "parameter-domain",
+      "conclusion": "The guard also implies positive length and weight and ensures the weight minus two is a positive radius smaller than the weight.",
+      "definitions": "Admissible gives a positive, even cooling parameter, a strict weight inequality and a weak length inequality.",
+      "dependencies": "Definition Two dot One supplies positivity and the length constraint. The first construction task supplies evenness and the strict cutoff.",
+      "hypotheses": "The strict inequality adding three to the cooling parameter means exactly that it is smaller than the weight minus three. The weak length inequality matches Definition Two dot One.",
+      "nonvacuity": "Cooling parameter two, weight six and length eight satisfy all of the guard conditions together.",
+      "quantifiers": "Verifies ranges over all triples of natural numbers and activates both obligations at every admissible triple.",
+      "scope_and_credit": "The domain belongs to the first question of Liu, Zhang, Yu, Zhang and Ji, and applies at every admissible length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive class-count convention preserves the optimum. If the empty code is included, its class count is automatically at most the positive optimum.",
+      "clause": "supports-and-classes",
+      "conclusion": "The distinct-class intersection bound and the fixed weight make the indexed class sets pairwise disjoint, recovering the paper’s partition.",
+      "definitions": "Finite coordinates correspond bijectively to the paper’s coordinate labels. Each binary word is determined by its support and each class consists of such words.",
+      "dependencies": "This clause uses the paper’s binary-support correspondence and the Lean cooling, weight and interclass clauses to obtain a partition.",
+      "hypotheses": "The class count is positive. The length constraint guarantees the existence of hot sets of the required size, and the cooling condition makes each information class nonempty.",
+      "nonvacuity": "A single class of all weight-sized supports is feasible, since enough coordinates remain after any hot set is removed.",
+      "quantifiers": "Each code is indexed by its own natural class count, and every class has a finite set of finite supports.",
+      "scope_and_credit": "The paper measures size by the number of information classes. The finite indices implement relabelling of that data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum length there are still weight-sized subsets, and the same equality in Lean applies there.",
+      "clause": "constant-weight",
+      "conclusion": "Each codeword has cardinality exactly the weight, which expresses constant power for every transmission.",
+      "definitions": "Hamming weight is the number of nonzero binary coordinates, equal to the support cardinality.",
+      "dependencies": "Property B in Definition Two dot One and its support-set version identify the weight equality.",
+      "hypotheses": "The support belongs to the supplied class, and admissibility gives a positive weight with enough coordinates.",
+      "nonvacuity": "The cooling obligation supplies at least one support per class on the admitted domain, so the weight test applies to actual supports.",
+      "quantifiers": "For every information class and every support in that class, the Lean implication checks its weight.",
+      "scope_and_credit": "The equality is the source authors’ constant-power requirement for all classes and all of their words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equality in the length bound the complement of a hot set has exactly the required weight.",
+      "clause": "cooling",
+      "conclusion": "Every class contains at least one word avoiding each prescribed hot set, as required for transmitting that class’s information.",
+      "definitions": "The hot set is a finite subset of all coordinates with cardinality the cooling parameter. Disjointness means the selected word avoids it.",
+      "dependencies": "Property A and its support-set form both give the same order of universal class and hot-set choices followed by an existential word.",
+      "hypotheses": "The cooling requirement applies whenever the hot set has the prescribed cardinality, regardless of which coordinates it contains.",
+      "nonvacuity": "The length bound guarantees hot sets exist. Taking all supports of the required weight in one class gives an avoiding support for any hot set.",
+      "quantifiers": "The class index and each hot set are universal, with a possibly different support chosen for each such pair.",
+      "scope_and_credit": "This is the source cooling condition with the same quantifier order and the full coordinate set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An intersection of size one is allowed. An intersection of size two gives distance one below the required threshold.",
+      "clause": "error-correction",
+      "conclusion": "Substitution makes the distance bound equivalent to intersection cardinality at most one. Symmetry identifies distinct ordered pairs with the paper’s increasing pairs.",
+      "definitions": "For supports of the same weight, Hamming distance is twice the weight less twice the size of their intersection.",
+      "dependencies": "Property C, the fixed weight identity and the special radius yield the support intersection test discussed in Section Three.",
+      "hypotheses": "The required distance is twice the correction radius plus one. The fixed radius is the weight minus two and the intersection cardinality is integral.",
+      "nonvacuity": "The single-class feasible family has no interclass pairs. Where pairs exist, the check applies to every such pair of supports.",
+      "quantifiers": "The intersection test is universal over both distinct classes and over any choice of support from each.",
+      "scope_and_credit": "The Lean formulation implements the source authors’ error-correction requirement and entails pairwise disjointness of the classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The output count can depend on each input. The comparison includes ties and applies at the smallest allowed length.",
+      "clause": "optimality",
+      "conclusion": "The supplied family attains its own reported size and each competitor has class count at most that size, so the reported count is the maximum.",
+      "definitions": "Verifies checks the supplied family with IsCode and uses that same predicate to test membership in the feasible competitor domain.",
+      "dependencies": "Definition Two dot One identifies the feasible objects and page four defines the maximum over their information-class counts.",
+      "hypotheses": "The input belongs to Admissible, and the comparison implication assumes only that a competing code is feasible with the same parameters.",
+      "nonvacuity": "The feasible-family conjunct gives an attaining code, and the domain also admits a one-class code for every allowed input.",
+      "quantifiers": "Every admissible input is checked and the upper bound ranges over every class count and every competing family for the same triple.",
+      "scope_and_credit": "The original task asks for optimal codes. Theorem Three dot Four is credited as an upper bound and the cited length fifty-eight optimum is a separate instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Verification covers the lowest admissible length and leaves function values outside the source domain unrestricted.",
+      "clause": "construction-delivery",
+      "conclusion": "The Lean proposition specifies existence with full-domain correctness. A full answer must additionally deliver the actual construction whose output is covered by that correctness claim.",
+      "definitions": "The count determines the finite index type of the output classes. The manuscript calls for an executable procedure or explicit mathematical construction.",
+      "dependencies": "The target comment records the manuscript requirement. Source review checks fidelity of that explicit requirement and of the Lean correctness specification.",
+      "hypotheses": "Only admissible inputs carry a correctness obligation. The paper’s first task leaves the choice of construction method and complexity open.",
+      "nonvacuity": "The feasible output is required at every admissible triple. Abstract existential witnesses can satisfy the proposition, so construction delivery is explicitly retained in the manuscript.",
+      "quantifiers": "The frozen proposition existentially binds the class-count and class-producing functions before Verifies quantifies over all admissible inputs.",
+      "scope_and_credit": "The actual construction obligation comes from the source authors’ first task. The fixed upper bounds and special constructions leave the full-domain proof submission open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb1103ea27673adbfdc28d07f1428a934c3ef549665222d0dc8f6ffcead8223c",
+  "repository": "lean4human/L4H-20261212-204208-335F-OptimalCoolingCodesForEvenCoolingParameters",
+  "reviewer_operation": "site-review-j8EMOr5TovClUCYYeB-EtCvmBFJZ6OHRmflpifnMDB4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the first construction task against the fixed first arXiv version, Definition Two dot One, the support-set formulation and the setting of Section Three. The manuscript preserves the duty to deliver a construction plus its class count in both languages. The frozen Lean target covers the parameter domain, all feasibility conditions and the universal optimality comparison for admissible inputs. The existential target expresses the mathematical acceptance specification, and actual construction delivery remains an explicit manuscript obligation. Theorem Three dot Four and the length fifty-eight example are credited as scope-specific background. The adjacent task has its own source sentence and a disjoint parameter domain.",
+  "source_digest": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420",
+  "target_id": "proposition"
+}
