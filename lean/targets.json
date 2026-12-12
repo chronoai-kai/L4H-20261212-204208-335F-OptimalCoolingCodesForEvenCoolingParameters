@@ -24,6 +24,30 @@
           "value": "本题要求在第一项构造任务的偶数冷却参数范围内构造信息类数达到最大值的码。"
         }
       },
+      "review": {
+        "boundary_cases": "The length-equals-sum boundary is included. The strict weight inequality excludes the second task boundary. Positivity and evenness give minimum cooling parameter two and minimum weight six. A zero-class convention would leave the optimum unchanged since a positive feasible family exists.",
+        "correspondence": {
+          "conclusion": "For each admissible triple a construction supplies the information classes and their number, and the answer proves their feasibility and that every feasible code at the same triple has at most that many classes.",
+          "correspondence": "Admissible specifies the parameter range. IsCode checks a positive class count, exact weight, cooling for each class and hot set, and cross-class separation. Verifies compares the supplied feasible family with every feasible competitor under the same parameters. The frozen proposition quantifies the candidate output functions existentially. The manuscript requires the actual construction as a separate deliverable for an answer.",
+          "definitions": "Binary words correspond to supports on the full coordinate set. A finite family of such supports represents an information class and the number of classes is the code size. For the fixed correction radius, distinct classes have supports intersecting in at most one coordinate.",
+          "hypotheses": "The length, cooling parameter and weight are positive integers. The length is at least the cooling parameter plus the weight. The cooling parameter is even and is strictly smaller than the weight minus three. The correction radius is the weight minus two.",
+          "reviewer": "site-review-j8EMOr5TovClUCYYeB-EtCvmBFJZ6OHRmflpifnMDB4",
+          "scope": "The frozen specification covers the full domain of the first construction task. The second task begins at cooling parameter equal to the weight minus three and has its own source sentence. The source authors give an upper bound, and the cited Trureturing length and design results have specific scopes.",
+          "source_statement": "The first construction task in Section Five, page seventeen of the first arXiv version, asks for optimal constant-power error-correcting cooling codes with even cooling parameter strictly below the weight minus three. Definition Two dot One supplies the basic domain and the cooling, weight and error-correction requirements."
+        },
+        "dependencies": "The source correspondence uses Definition Two dot One, the support reformulation on page four and the distance equivalence at the start of Section Three. The existence and comparison statements in the frozen specification use the finite types and predicates in Target.lean. The length fifty-eight example relies on the cited fixed upstream construction and optimum.",
+        "domains": "Natural-number parameters with the admissibility guard express the positive-integer source domain. The length indexes all coordinates, the output class count indexes all information classes, and finite sets represent supports and their classes.",
+        "evidence": {
+          "audit_sha256": "a77765866ed7edfa45bfc3fe52c4ff6a8c49299e3e9592f1f613703e1d5a1b85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb1103ea27673adbfdc28d07f1428a934c3ef549665222d0dc8f6ffcead8223c"
+        },
+        "nonvacuity": "The guard has admissible inputs, including length eight, cooling parameter two and weight six. For any admissible triple, one class of all weight-sized supports fits: removing a hot set still leaves at least the weight many coordinates.",
+        "preparer": "site-publication-bf3568f63cc961dacf46730d1eab1d9c05bcb39f",
+        "reviewer": "site-review-j8EMOr5TovClUCYYeB-EtCvmBFJZ6OHRmflpifnMDB4",
+        "source_sha256": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420",
+        "target_digest": "721856aeb687098b49acf07a002371a4aa73d2c6b3511fb8f8e6e124165e70f6"
+      },
       "source": {
         "authors": [
           "Shuangqing Liu",
@@ -38,7 +62,7 @@
         "revision": "bf3568f63cc961dacf46730d1eab1d9c05bcb39f",
         "sha256": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "721856aeb687098b49acf07a002371a4aa73d2c6b3511fb8f8e6e124165e70f6"
     }
   }
