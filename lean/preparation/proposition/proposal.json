@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,t,w$ be positive integers with $n\\ge t+w$ and with $t$ even and $0<t<w-3$. The correction radius is $e=w-2$.",
+      "id": "parameter-domain",
+      "lean_fragment": "def EvenCPECC.Admissible (n t w : ℕ) : Prop :=\n  0 < t ∧ Even t ∧ t + 3 < w ∧ t + w ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Represent each binary word by its support in $[n]=\\{1,\\ldots,n\\}$. A code of size $M$ has $M$ pairwise disjoint information classes of supports.",
+      "id": "supports-and-classes",
+      "lean_fragment": "def EvenCPECC.IsCode (n t w M : ℕ)\n    (classes : Fin M → Finset (Finset (Fin n))) : Prop :=\n  0 < M ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each support has exactly $w$ elements.",
+      "id": "constant-weight",
+      "lean_fragment": "  (∀ i A, A ∈ classes i → A.card = w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $t$-element subset of the full coordinate set, every information class must contain a support disjoint from that subset.",
+      "id": "cooling",
+      "lean_fragment": "  (∀ i (T : Finset (Fin n)), T.card = t →\n    ∃ A ∈ classes i, Disjoint T A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Across distinct classes, the Hamming distance between supports $A,B$ is $2w-2|A\\cap B|$. The distance requirement $2w-2|A\\cap B|\\ge 2(w-2)+1$ is equivalent to $|A\\cap B|\\le 1$.",
+      "id": "error-correction",
+      "lean_fragment": "  (∀ i j, i ≠ j → ∀ A ∈ classes i, ∀ B ∈ classes j,\n    (A ∩ B).card ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the resulting code is feasible and every code with the same parameters has at most $M$ information classes.",
+      "id": "optimality",
+      "lean_fragment": "  ∀ n t w : ℕ, EvenCPECC.Admissible n t w →\n    EvenCPECC.IsCode n t w (size n t w) (classes n t w) ∧\n    (∀ (m : ℕ) (other : Fin m → Finset (Finset (Fin n))),\n      EvenCPECC.IsCode n t w m other → m ≤ size n t w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A solution should supply an executable procedure or an explicit mathematical construction and a proof of its optimality. The accompanying Lean proposition expresses feasibility and optimality over the full domain. An existence proof alone leaves the construction to be supplied.",
+      "id": "construction-delivery",
+      "lean_fragment": "/-- Candidate for the proposition workflow. Actual delivery of a construction is a manuscript requirement. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (size : ℕ → ℕ → ℕ → ℕ)\n    (classes : (n t w : ℕ) → Fin (size n t w) → Finset (Finset (Fin n))),\n    EvenCPECC.Verifies size classes",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bf3568f63cc961dacf46730d1eab1d9c05bcb39f",
+  "reading": {
+    "en": {
+      "contribution": "The finite support specification gives a common way to verify the weight, cooling and separation of the output of a construction and its optimality against every competing code at the same parameters. A full answer supplies a usable procedure or explicit construction together with its class count and a proof that the same constructed code is feasible and optimal throughout the stated range.",
+      "credit": "Shuangqing Liu, Qianfei Zhang, Shikang Yu, Menglong Zhang and Lijun Ji posed the first construction task in the concluding remarks of the first version of their November 2026 preprint. They established the upper bound for this range and built optimal codes at certain lengths for odd cooling parameters. The fixed Trureturing results give a conditional design criterion and exact optima on particular even parameter subfamilies.",
+      "motivation": "Constant power fixes the number of transitions on each transmission. The cooling constraint lets every message avoid any prescribed set of hottest wires, and separation between messages permits error correction. The first construction task asks how many messages can be supported and how to build a code that attains that number for every admissible even cooling parameter.",
+      "statement": "Construct optimal binary $(n,t,w,w-2)$ constant-power error-correcting cooling codes throughout the parameter range below. Give a rule that produces the information classes and their number $M$ at each admissible input. Prove the resulting code is feasible and every code with the same parameters has at most $M$ information classes.\n\nThe authors specify the parameter range through Definition 2.1 and the first task in Section 5. They prescribe no construction method, length subfamily, or complexity bound.\n\nA solution should supply an executable procedure or an explicit mathematical construction and a proof of its optimality. The accompanying Lean proposition expresses feasibility and optimality over the full domain. An existence proof alone leaves the construction to be supplied.\n\nTheorem 3.4 gives an upper bound throughout this range. For $(n,t,w,e)=(58,2,6,4)$, the exact optimum is $57$, and the bound in Theorem 3.4 evaluates to $58$. The $57$ information classes can be formed by taking all six-element subsets of each line of $\\mathrm{PG}(2,7)$ and leaving one of the $58$ coordinates unused.",
+      "title": "Optimal constant-power error-correcting cooling codes for even cooling parameters"
+    },
+    "zh": {
+      "contribution": "有限支持集规格可用来核验构造输出的固定重量、避让性质和异类距离，并与同参数的任意可行码比较。完整解答须交付可使用的过程或显式构造，给出由它产生的信息类和类数，并证明同一构造在整个题设范围内可行且最优。",
+      "credit": "Shuangqing Liu、Qianfei Zhang、Shikang Yu、Menglong Zhang 和 Lijun Ji 在二零二六年十一月预印本第一版的结语中提出第一项构造任务。他们证明了本题参数范围内的上界，并在特定长度下给出奇数冷却参数的最优构造。Trureturing 的固定成果给出有条件的设计判据和若干偶数参数子族的精确最优值。",
+      "motivation": "恒功率要求每次发送产生固定数目的状态转换。冷却条件让每条消息避开任意指定的一组最热导线，消息之间的距离要求提供纠错能力。结语第一项任务要求确定每组允许的偶数冷却参数下能支持多少条消息，并构造达到这个数目的码。",
+      "statement": "在下述参数范围内构造最优的二元 $(n,t,w,w-2)$ 恒功率纠错冷却码。给出一条规则，对每组允许参数产生各信息类及其数目 $M$。证明所得码满足各项要求，并证明同参数的任意码至多有 $M$ 个信息类。\n\n参数范围沿用定义 2.1 和第 5 节第一项任务。作者未指定构造方法、长度子族或复杂度界。\n\n解答应交付可执行的过程或显式数学构造，并证明其最优性。所附 Lean 命题表达整个参数域上的可行性和最优性。只证明存在时，仍须另交实际构造。\n\n定理 3.4 在整个参数域给出上界。当 $(n,t,w,e)=(58,2,6,4)$ 时，精确最优类数为 $57$，该定理给出的上界为 $58$。取射影平面 $\\mathrm{PG}(2,7)$ 每条直线的全部六元子集为一个信息类，留出一个坐标不用，即得这 $57$ 个信息类。",
+      "title": "偶数冷却参数下的最优恒功率纠错冷却码"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-204208-335F-OptimalCoolingCodesForEvenCoolingParameters",
+  "review_scope": {
+    "boundary_cases": "The length-equals-sum boundary is included. The strict weight inequality excludes the second task boundary. Positivity and evenness give minimum cooling parameter two and minimum weight six. A zero-class convention would leave the optimum unchanged since a positive feasible family exists.",
+    "correspondence": {
+      "conclusion": "For each admissible triple a construction supplies the information classes and their number, and the answer proves their feasibility and that every feasible code at the same triple has at most that many classes.",
+      "correspondence": "Admissible specifies the parameter range. IsCode checks a positive class count, exact weight, cooling for each class and hot set, and cross-class separation. Verifies compares the supplied feasible family with every feasible competitor under the same parameters. The frozen proposition quantifies the candidate output functions existentially. The manuscript requires the actual construction as a separate deliverable for an answer.",
+      "definitions": "Binary words correspond to supports on the full coordinate set. A finite family of such supports represents an information class and the number of classes is the code size. For the fixed correction radius, distinct classes have supports intersecting in at most one coordinate.",
+      "hypotheses": "The length, cooling parameter and weight are positive integers. The length is at least the cooling parameter plus the weight. The cooling parameter is even and is strictly smaller than the weight minus three. The correction radius is the weight minus two.",
+      "reviewer": "site-review-j8EMOr5TovClUCYYeB-EtCvmBFJZ6OHRmflpifnMDB4",
+      "scope": "The frozen specification covers the full domain of the first construction task. The second task begins at cooling parameter equal to the weight minus three and has its own source sentence. The source authors give an upper bound, and the cited Trureturing length and design results have specific scopes.",
+      "source_statement": "The first construction task in Section Five, page seventeen of the first arXiv version, asks for optimal constant-power error-correcting cooling codes with even cooling parameter strictly below the weight minus three. Definition Two dot One supplies the basic domain and the cooling, weight and error-correction requirements."
+    },
+    "dependencies": "The source correspondence uses Definition Two dot One, the support reformulation on page four and the distance equivalence at the start of Section Three. The existence and comparison statements in the frozen specification use the finite types and predicates in Target.lean. The length fifty-eight example relies on the cited fixed upstream construction and optimum.",
+    "domains": "Natural-number parameters with the admissibility guard express the positive-integer source domain. The length indexes all coordinates, the output class count indexes all information classes, and finite sets represent supports and their classes.",
+    "nonvacuity": "The guard has admissible inputs, including length eight, cooling parameter two and weight six. For any admissible triple, one class of all weight-sized supports fits: removing a hot set still leaves at least the weight many coordinates.",
+    "preparer": "site-publication-bf3568f63cc961dacf46730d1eab1d9c05bcb39f",
+    "reviewer": "site-review-j8EMOr5TovClUCYYeB-EtCvmBFJZ6OHRmflpifnMDB4",
+    "source_sha256": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420",
+    "target_digest": "721856aeb687098b49acf07a002371a4aa73d2c6b3511fb8f8e6e124165e70f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shuangqing Liu",
+      "Qianfei Zhang",
+      "Shikang Yu",
+      "Menglong Zhang",
+      "Lijun Ji"
+    ],
+    "locator": "Section Five, Concluding remarks, page seventeen, first construction task, immediately after the sentence on Theorem Three dot Five. 第 5 节结语，第 17 页第一项构造任务。",
+    "path": "README.md",
+    "prior_credit": "The source authors give the upper bound in Theorem Three dot Four and a construction on certain lengths for odd cooling parameters in Theorem Three dot Five. Trureturing supplies a design criterion and exact optima on some even parameter families. 原论文作者给出定理三点四的上界及定理三点五的奇数参数构造。Trureturing 给出偶数参数下的条件设计判据和若干子族的精确最优值。",
+    "revision": "bf3568f63cc961dacf46730d1eab1d9c05bcb39f",
+    "sha256": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420"
+  },
+  "source_digest": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420",
+  "sources": {
+    "README.md": {
+      "sha256": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Definition 2.1 and the first construction task in Section 5. -/\ndef EvenCPECC.Admissible (n t w : ℕ) : Prop :=\n  0 < t ∧ Even t ∧ t + 3 < w ∧ t + w ≤ n\n\n/-- The binary support model at correction radius `w - 2`. -/\ndef EvenCPECC.IsCode (n t w M : ℕ)\n    (classes : Fin M → Finset (Finset (Fin n))) : Prop :=\n  0 < M ∧\n  (∀ i A, A ∈ classes i → A.card = w) ∧\n  (∀ i (T : Finset (Fin n)), T.card = t →\n    ∃ A ∈ classes i, Disjoint T A) ∧\n  (∀ i j, i ≠ j → ∀ A ∈ classes i, ∀ B ∈ classes j,\n    (A ∩ B).card ≤ 1)\n\n/-- Verify feasibility and optimality for a supplied construction on the full source domain. -/\ndef EvenCPECC.Verifies\n    (size : ℕ → ℕ → ℕ → ℕ)\n    (classes : (n t w : ℕ) → Fin (size n t w) → Finset (Finset (Fin n))) : Prop :=\n  ∀ n t w : ℕ, EvenCPECC.Admissible n t w →\n    EvenCPECC.IsCode n t w (size n t w) (classes n t w) ∧\n    (∀ (m : ℕ) (other : Fin m → Finset (Finset (Fin n))),\n      EvenCPECC.IsCode n t w m other → m ≤ size n t w)\n\n/-- Candidate for the proposition workflow. Actual delivery of a construction is a manuscript requirement. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (size : ℕ → ℕ → ℕ → ℕ)\n    (classes : (n t w : ℕ) → Fin (size n t w) → Finset (Finset (Fin n))),\n    EvenCPECC.Verifies size classes\n",
+    "state": "preparing",
+    "target_digest": "721856aeb687098b49acf07a002371a4aa73d2c6b3511fb8f8e6e124165e70f6"
+  },
+  "target_id": "proposition"
+}
