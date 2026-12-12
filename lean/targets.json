@@ -9,5 +9,37 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-204208-335F-OptimalCoolingCodesForEvenCoolingParameters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Construct optimal binary $(n,t,w,w-2)$ constant-power error-correcting cooling codes throughout the parameter range below. Give a rule that produces the information classes and their number $M$ at each admissible input. Prove the resulting code is feasible and every code with the same parameters has at most $M$ information classes.\n\nThe authors specify the parameter range through Definition 2.1 and the first task in Section 5. They prescribe no construction method, length subfamily, or complexity bound.\n\nA solution should supply an executable procedure or an explicit mathematical construction and a proof of its optimality. The accompanying Lean proposition expresses feasibility and optimality over the full domain. An existence proof alone leaves the construction to be supplied.\n\nTheorem 3.4 gives an upper bound throughout this range. For $(n,t,w,e)=(58,2,6,4)$, the exact optimum is $57$, and the bound in Theorem 3.4 evaluates to $58$. The $57$ information classes can be formed by taking all six-element subsets of each line of $\\mathrm{PG}(2,7)$ and leaving one of the $58$ coordinates unused.",
+          "title": "Optimal constant-power error-correcting cooling codes for even cooling parameters",
+          "value": "The question asks how to attain the maximum number of information classes for even cooling parameters throughout the range of the first construction task."
+        },
+        "zh": {
+          "statement": "在下述参数范围内构造最优的二元 $(n,t,w,w-2)$ 恒功率纠错冷却码。给出一条规则，对每组允许参数产生各信息类及其数目 $M$。证明所得码满足各项要求，并证明同参数的任意码至多有 $M$ 个信息类。\n\n参数范围沿用定义 2.1 和第 5 节第一项任务。作者未指定构造方法、长度子族或复杂度界。\n\n解答应交付可执行的过程或显式数学构造，并证明其最优性。所附 Lean 命题表达整个参数域上的可行性和最优性。只证明存在时，仍须另交实际构造。\n\n定理 3.4 在整个参数域给出上界。当 $(n,t,w,e)=(58,2,6,4)$ 时，精确最优类数为 $57$，该定理给出的上界为 $58$。取射影平面 $\\mathrm{PG}(2,7)$ 每条直线的全部六元子集为一个信息类，留出一个坐标不用，即得这 $57$ 个信息类。",
+          "title": "偶数冷却参数下的最优恒功率纠错冷却码",
+          "value": "本题要求在第一项构造任务的偶数冷却参数范围内构造信息类数达到最大值的码。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shuangqing Liu",
+          "Qianfei Zhang",
+          "Shikang Yu",
+          "Menglong Zhang",
+          "Lijun Ji"
+        ],
+        "locator": "Section Five, Concluding remarks, page seventeen, first construction task, immediately after the sentence on Theorem Three dot Five. 第 5 节结语，第 17 页第一项构造任务。",
+        "path": "README.md",
+        "prior_credit": "The source authors give the upper bound in Theorem Three dot Four and a construction on certain lengths for odd cooling parameters in Theorem Three dot Five. Trureturing supplies a design criterion and exact optima on some even parameter families. 原论文作者给出定理三点四的上界及定理三点五的奇数参数构造。Trureturing 给出偶数参数下的条件设计判据和若干子族的精确最优值。",
+        "revision": "bf3568f63cc961dacf46730d1eab1d9c05bcb39f",
+        "sha256": "98d1255cfb624345dd64cd05f4cc569a42f0076d6417ea25ca2b00bc46456420"
+      },
+      "state": "preparing",
+      "target_digest": "721856aeb687098b49acf07a002371a4aa73d2c6b3511fb8f8e6e124165e70f6"
+    }
+  }
 }
